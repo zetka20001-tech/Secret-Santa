@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14251e">
+<title>Тайный Санта</title>
+<style>
+:root{--bg:#101a16;--panel:#1b2b23;--gold:#e7c98a;--cream:#f6efdf;--muted:#b9c2b8;--red:#a93b38}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#314638 0,#101a16 55%);color:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,92%);margin:0 auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);letter-spacing:.16em;font-size:.78rem;font-weight:800}
+.pill{border:1px solid #657766;border-radius:99px;padding:5px 12px;letter-spacing:.04em}
+.hero{text-align:center;padding:48px 0 28px}.ornament{font-size:54px;filter:drop-shadow(0 5px 15px #0008)}h1{font-family:Georgia,serif;font-size:clamp(2.7rem,9vw,5rem);line-height:1;margin:14px 0;color:var(--gold);font-weight:500}.sub{color:var(--muted);max-width:500px;margin:0 auto}
+.card{background:linear-gradient(145deg,#20352a,#17251e);border:1px solid #3a5141;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 18px 50px #0003}
+h2{font:500 1.5rem Georgia,serif;color:var(--gold);margin:0 0 14px}
+label{display:block;color:var(--muted);font-size:.9rem;margin:12px 0 6px}input,textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #526557;background:#101a16;color:var(--cream);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}
+button{width:100%;border:0;border-radius:12px;background:var(--gold);color:#18251d;font-weight:800;font-size:1rem;padding:14px;margin-top:16px;cursor:pointer}button.secondary{background:transparent;color:var(--gold);border:1px solid #657766}button:disabled{opacity:.55;cursor:not-allowed}
+.note{color:var(--muted);font-size:.88rem}.status{padding:12px;border-radius:12px;background:#101a16;color:var(--gold);margin-top:14px;display:none}.footer{text-align:center;color:#87958a;font-size:.8rem;margin-top:34px}
+</style>
+</head>
+<body><main>
+<div class="top"><span>✦ SANTA PROJECT</span><span class="pill">2026</span></div>
+<header class="hero"><div class="ornament">🎁</div><h1>Тайный Санта</h1><p class="sub">Один подарок. Один человек. Немного новогоднего волшебства.</p></header>
+<section class="card">
+<h2>Присоединиться к игре</h2>
+<p class="note">Впиши имя и пожелание к подарку. Организатор сообщит, когда состоится жеребьёвка.</p>
+<form id="join">
+<label for="name">Твоё имя</label><input id="name" maxlength="50" required placeholder="Например, Саша">
+<label for="wish">Что хотелось бы получить? (необязательно)</label><textarea id="wish" rows="3" maxlength="300" placeholder="Книги, сладости, что-нибудь неожиданное…"></textarea>
+<button type="submit">Записаться в игру</button>
+</form><div class="status" id="status" role="status"></div>
+</section>
+<section class="card">
+<h2>Как это работает</h2>
+<p>① Регистрируешься на сайте.</p><p>② Организатор закрывает регистрацию и проводит жеребьёвку.</p><p>③ Получаешь имя человека, которому готовишь подарок.</p>
+<p class="note">Пока это демонстрационная версия интерфейса: данные сохраняются только в этом браузере и не видны другим участникам. Для общей регистрации и тайной жеребьёвки нужно подключить базу данных.</p>
+</section>
+<div class="footer">Сделано для хорошего новогоднего настроения · Тайный Санта 2026</div>
+</main>
+<script>
+const form=document.querySelector('#join'), statusBox=document.querySelector('#status');
+form.addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#name').value.trim();if(!name)return;
+statusBox.style.display='block';statusBox.textContent=`Спасибо, ${name}! Это демонстрация: регистрация пока не отправлена организатору.`;
+});
+</script></body></html>
