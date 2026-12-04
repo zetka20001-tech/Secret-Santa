@@ -42,4 +42,65 @@ const form=document.querySelector('#join'), statusBox=document.querySelector('#s
 form.addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#name').value.trim();if(!name)return;
 statusBox.style.display='block';statusBox.textContent=`Спасибо, ${name}! Это демонстрация: регистрация пока не отправлена организатору.`;
 });
-</script></body></html>
+</script>
+  <section>
+  <h2>Регистрация на Тайного Санту</h2>
+
+  <form id="registration-form">
+    <label for="name">Твоё имя:</label>
+    <input
+      type="text"
+      id="name"
+      placeholder="Введи имя"
+      required
+    >
+
+    <label for="email">Твоя почта:</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Введи email"
+      required
+    >
+
+    <button type="submit">Зарегистрироваться</button>
+    <p id="status"></p>
+  </form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://mqvyqfthqfokefsrabbz.supabase.co/rest/v1/";
+  const SUPABASE_KEY = "sb_publishable_71ft80jxSXrcNaL8_3hmHg_Haxfd3IL";
+
+  const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  document
+    .getElementById("registration-form")
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const status = document.getElementById("status");
+
+      status.textContent = "Обрабатываем регистрацию...";
+
+      const { error } = await supabaseClient
+        .from("participants")
+        .insert([{ name, email }]);
+
+      if (error) {
+        status.textContent = "Ошибка: " + error.message;
+      } else {
+        status.textContent = "Регистрация прошла успешно!";
+        document.getElementById("registration-form").reset();
+      }
+    });
+</script>
+</body>
+</html>
